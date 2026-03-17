@@ -1,0 +1,188 @@
+{
+  "book_details": [
+    {
+      "title": "당신은 사건 현장에 있습니다",
+      "main_thumb": "static/img/book_detail.jpg",
+      "detail_info_img": "static/img/sub1.jpg",
+      "rating": "9.8",
+      "review_count": "1,240",
+      "dist": [90, 8, 2, 0],
+      "feedback": { "focus": 70, "help": 10, "easy": 10, "recommend": 10 },
+      "reviews": [
+        { "user": "nu******", "date": "2026.03.17", "content": "추리 소설 덕후라면 필수입니다. 직접 범인을 잡는 기분!", "tag": "집중돼요" },
+        { "user": "hj******", "date": "2026.03.16", "content": "해설이 정말 정교해요. 시간 가는 줄 모르고 봤네요.", "tag": "최고예요" }
+      ]
+    },
+    {
+      "title": "GSAT 삼성직무적성검사",
+      "main_thumb": "static/img/book_detail2.jpg",
+      "detail_info_img": "static/img/sub2.jpg",
+      "rating": "9.5",
+      "review_count": "850",
+      "dist": [80, 15, 5, 0],
+      "feedback": { "focus": 85, "help": 10, "easy": 0, "recommend": 5 },
+      "reviews": [
+        { "user": "sa******", "date": "2026.03.15", "content": "문제 유형 분석이 잘 되어 있어 독학하기 좋습니다.", "tag": "도움돼요" },
+        { "user": "ki******", "date": "2026.03.12", "content": "역시 해커스, 믿고 봅니다. 수리 영역 팁이 좋아요.", "tag": "집중돼요" }
+      ]
+    },
+    {
+      "title": "추리 천재 엉덩이 탐정 A 1: 괴도 아카데미와 분실물 사건",
+      "main_thumb": "static/img/book_detail3.jpg",
+      "detail_info_img": "static/img/sub3.jpg",
+      "rating": "9.9",
+      "review_count": "520",
+      "dist": [95, 5, 0, 0],
+      "feedback": { "focus": 20, "help": 10, "easy": 60, "recommend": 10 },
+      "reviews": [
+        { "user": "bu******", "date": "2026.03.10", "content": "아이가 너무 좋아해요. 책 안 읽는 아이인데 이건 하루 만에 다 봤네요.", "tag": "쉬웠어요" },
+        { "user": "jo******", "date": "2026.03.08", "content": "그림도 귀엽고 내용도 알차네요. 다음 권도 구매 예정입니다.", "tag": "추천해요" }
+      ]
+    },
+    {
+      "title": "PSAT for NCS 추리 상황판단 핵심 기본서(하주응의)",
+      "main_thumb": "static/img/book_detail4.jpg",
+      "detail_info_img": "static/img/sub4.jpg",
+      "rating": "9.2",
+      "review_count": "310",
+      "dist": [75, 15, 10, 0],
+      "feedback": { "focus": 90, "help": 5, "easy": 0, "recommend": 5 },
+      "reviews": [
+        { "user": "ha******", "date": "2026.03.01", "content": "추리 논리의 기초를 잡기에 이만한 책이 없습니다.", "tag": "집중돼요" }
+      ]
+    },
+    {
+      "title": "해커스 GSAT 삼성직무적성검사 실전모의고사 8회분(수리논리/추리)",
+      "main_thumb": "static/img/book_detail5.jpg",
+      "detail_info_img": "static/img/sub5.jpg",
+      "rating": "9.7",
+      "review_count": "1,050",
+      "dist": [88, 10, 2, 0],
+      "feedback": { "focus": 60, "help": 30, "easy": 0, "recommend": 10 },
+      "reviews": [
+        { "user": "sh******", "date": "2026.02.28", "content": "실전 감각 익히기에 최적화된 모의고사입니다.", "tag": "도움돼요" }
+      ]
+    },
+    {
+      "title": "인적성검사 추리 도형 완성",
+      "main_thumb": "static/img/book_detail6.jpg",
+      "detail_info_img": "static/img/sub6.jpg",
+      "rating": "9.4",
+      "review_count": "120",
+      "dist": [80, 10, 10, 0],
+      "feedback": { "focus": 95, "help": 5, "easy": 0, "recommend": 0 },
+      "reviews": [
+        { "user": "do******", "date": "2026.02.25", "content": "도형 추리가 약점이었는데 이 책 보고 극복했어요.", "tag": "집중돼요" }
+      ]
+    },
+    {
+      "title": "대기업 인적성 & NCS 수리·추리 집중 완성(2020 하반기)",
+      "main_thumb": "static/img/book_detail7.jpg",
+      "detail_info_img": "static/img/sub7.jpg",
+      "rating": "9.1",
+      "review_count": "240",
+      "dist": [70, 20, 10, 0],
+      "feedback": { "focus": 50, "help": 40, "easy": 5, "recommend": 5 },
+      "reviews": [
+        { "user": "te******", "date": "2026.02.20", "content": "유형별로 정리가 잘 되어 있어 효율적입니다.", "tag": "도움돼요" }
+      ]
+    },
+    {
+      "title": "LG그룹 인적성검사(2019 하반기)(에듀윌)",
+      "main_thumb": "static/img/book_detail8.jpg",
+      "detail_info_img": "static/img/sub8.jpg",
+      "rating": "8.9",
+      "review_count": "95",
+      "dist": [65, 20, 10, 5],
+      "feedback": { "focus": 45, "help": 45, "easy": 5, "recommend": 5 },
+      "reviews": [
+        { "user": "lg******", "date": "2026.02.15", "content": "기출 변형 문제가 많아 실전 대비로 좋습니다.", "tag": "도움돼요" }
+      ]
+    },
+    {
+      "title": "대기업 인적성 통합기본서: 수리 추리 영역 집중(2021)(에듀윌)",
+      "main_thumb": "static/img/book_detail9.jpg",
+      "detail_info_img": "static/img/sub9.jpg",
+      "rating": "9.3",
+      "review_count": "480",
+      "dist": [78, 12, 10, 0],
+      "feedback": { "focus": 55, "help": 25, "easy": 10, "recommend": 10 },
+      "reviews": [
+        { "user": "ed******", "date": "2026.02.10", "content": "입문자가 보기에 친절한 설명이 돋보입니다.", "tag": "쉬웠어요" }
+      ]
+    },
+    {
+      "title": "2022 하주응의 PSAT for NCS 추리·상황판단 핵심 기본서",
+      "main_thumb": "static/img/book_detail10.jpg",
+      "detail_info_img": "static/img/sub10.jpg",
+      "rating": "9.6",
+      "review_count": "150",
+      "dist": [85, 10, 5, 0],
+      "feedback": { "focus": 80, "help": 15, "easy": 0, "recommend": 5 },
+      "reviews": [
+        { "user": "st******", "date": "2026.02.05", "content": "역시 하주응 선생님, 명불허전이네요.", "tag": "집중돼요" }
+      ]
+    },
+    {
+      "title": "LEET 유형별 문제집: 추리논증",
+      "main_thumb": "static/img/book_detail11.jpg",
+      "detail_info_img": "static/img/sub11.jpg",
+      "rating": "9.0",
+      "review_count": "75",
+      "dist": [60, 25, 10, 5],
+      "feedback": { "focus": 85, "help": 5, "easy": 0, "recommend": 10 },
+      "reviews": [
+        { "user": "le******", "date": "2026.01.28", "content": "리트 입문용으로 정석 같은 책입니다.", "tag": "집중돼요" }
+      ]
+    },
+    {
+      "title": "법학적성시험 문제 해설: LEET 추리논증 2(2014~2009)",
+      "main_thumb": "static/img/book_detail12.jpg",
+      "detail_info_img": "static/img/sub12.jpg",
+      "rating": "9.4",
+      "review_count": "60",
+      "dist": [82, 10, 8, 0],
+      "feedback": { "focus": 90, "help": 5, "easy": 0, "recommend": 5 },
+      "reviews": [
+        { "user": "law*****", "date": "2026.01.20", "content": "해설이 깊이 있어서 혼자 공부하기 좋습니다.", "tag": "집중돼요" }
+      ]
+    },
+    {
+      "title": "반응형 웹 디자인 실무",
+      "main_thumb": "static/img/web_main.jpg",
+      "detail_info_img": "static/img/sub13.jpg",
+      "rating": "9.7",
+      "review_count": "210",
+      "dist": [85, 10, 5, 0],
+      "feedback": { "focus": 30, "help": 40, "easy": 10, "recommend": 20 },
+      "reviews": [
+        { "user": "co******", "date": "2026.01.15", "content": "실무 예제가 가득해서 바로 활용하기 좋네요.", "tag": "도움돼요" }
+      ]
+    },
+    {
+      "title": "성공적인 브이로그 시작하기",
+      "main_thumb": "static/img/vlog_main.jpg",
+      "detail_info_img": "static/img/sub14.jpg",
+      "rating": "9.5",
+      "review_count": "180",
+      "dist": [80, 15, 5, 0],
+      "feedback": { "focus": 20, "help": 20, "easy": 40, "recommend": 20 },
+      "reviews": [
+        { "user": "vl******", "date": "2026.01.10", "content": "장비 추천부터 편집법까지 알찬 가이드북입니다.", "tag": "추천해요" }
+      ]
+    },
+    {
+      "title": "비밀 책방의 도서 목록",
+      "main_thumb": "static/img/secret_main.jpg",
+      "detail_info_img": "static/img/sub15.jpg",
+      "rating": "9.9",
+      "review_count": "777",
+      "dist": [98, 2, 0, 0],
+      "feedback": { "focus": 40, "help": 10, "easy": 10, "recommend": 40 },
+      "reviews": [
+        { "user": "do******", "date": "2026.03.17", "content": "책방 주인의 안목이 대단하네요. 모든 책이 보물 같습니다.", "tag": "최고예요" },
+        { "user": "ro******", "date": "2026.03.15", "content": "비밀스러운 분위기가 너무 좋아요. 자주 들르겠습니다.", "tag": "추천해요" }
+      ]
+    }
+  ]
+}

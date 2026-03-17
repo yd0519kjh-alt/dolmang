@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <title>돌망이네 서점 - 메인</title>
+    <link rel="stylesheet" href="static/css/style.css"
+</head>
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="container tab-flex">
+                <div class="tab kyobo"><span>BOOK</span></div>
+                <div class="tab ebook"><span>eBook</span></div>
+                <div class="tab sam"><span>sam</span></div>
+                <div class="tab hot"><span>핫트랙스</span></div>
+                
+                <ul class="utility-menu">
+                    <li>회원가입</li><li>로그인</li><li class="bold">개인정보처리방침</li><li>주문배송</li><li>고객센터</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container main-header">
+            <div class="logo-area" onclick="location.href='index.html'">
+                <span style="font-weight:900; font-size:24px; color:#4b52a3;">📖 MY BOOKSTORE</span>
+            </div>
+            <form onsubmit="handleSearch(event)" class="search-box">
+                <input type="text" id="query-input" placeholder="검색어를 입력하세요">
+                <button type="submit" style="background:none; border:none; cursor:pointer;">🔍</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="slider-section">
+        <div class="container slider-container">
+            <div class="main-slider">
+                <div id="main-slider-wrapper"></div>
+                <div id="slider-page" style="position:absolute; bottom:20px; right:20px; background:rgba(0,0,0,0.5); color:white; padding:5px 15px; border-radius:20px; font-size:12px;"></div>
+            </div>
+            <div class="sub-slider" id="sub-slider-content"></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section>
+            <h2 class="section-title">🏆 실시간 베스트셀러</h2>
+            <div id="grid-best" class="book-grid"></div>
+        </section>
+        <section>
+            <h2 class="section-title">✨ 새로 나온 신간</h2>
+            <div id="grid-new" class="book-grid"></div>
+        </section>
+        <section>
+            <h2 class="section-title">🔥 지금 가장 핫한 책</h2>
+            <div id="grid-hot" class="book-grid"></div>
+        </section>
+    </div>
+
+    <section class="wish-section">
+        <div class="container">
+            <div class="wishlist-container">
+                <h3>❤️ 내가 찜한 책들</h3>
+                <div id="wishlist" class="wish-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-left">
+                <ul class="footer-links">
+                    <li>회사소개</li><li>이용약관</li><li class="bold">개인정보처리방침</li><li>고객센터</li>
+                </ul>
+                <div class="info-text">
+                    <p>(주)돌망이네비밀책방 | 대표이사 : 돌망이 | 서울특별시 강남구 테헤란로</p>
+                    <p>대표전화 : 1544-0000 | FAX : 02-000-0000</p>
+                </div>
+                <p class="copyright">© DOLMANG BOOK CENTRE</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const KAKAO_KEY = "eece2837324ea6a6c7b623f4876179e9";
+
+        // 1. 도서 검색 및 화면 표시
+        async function fetchBooks(query = "추리") {
+            const url = `https://dapi.kakao.com/v3/search/book?query=${query}&size=15`;
+            try {
+                const res = await fetch(url, { headers: { Authorization: `KakaoAK ${KAKAO_KEY}` } });
+                const data = await res.json();
+                renderBooks(data.documents);
+            } catch(e) { console.error("도서 데이터 로드 실패"); }
+        }
+
+        function renderBooks(books) {
+            const makeCard = (b) => `
+                <div class="book-card" onclick='goToDetail(${JSON.stringify(b).replace(/'/g, "&apos;")})'>
+                    <img src="${b.thumbnail || 'https://via.placeholder.com/130x180'}" onerror="this.src='https://via.placeholder.com/130x180'">
+                    <h3 class="book-title">${b.title}</h3>
+                    <p class="price">${Number(b.sale_price || b.price).toLocaleString()}원</p>
+                </div>`;
+            
+            document.getElementById('grid-best').innerHTML = books.slice(0, 5).map(makeCard).join('');
+            document.getElementById('grid-new').innerHTML = books.slice(5, 10).map(makeCard).join('');
+            document.getElementById('grid-hot').innerHTML = books.slice(10, 15).map(makeCard).join('');
+        }
+
+        function handleSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById('query-input').value;
+            if(q) fetchBooks(q);
+        }
+
+        function goToDetail(book) {
+            const params = new URLSearchParams({
+                title: book.title,
+                author: book.authors[0] || '저자 미상',
+                price: book.sale_price || book.price,
+                contents: book.contents
+            });
+            location.href = `detail.html?${params.toString()}`;
+        }
+
+        // 2. 슬라이더 초기화 (banners.json 연동)
+        async function initSliders() {
+            try {
+                const response = await fetch('static/data/banners.json');
+                const data = await response.json();
+
+                // 메인 슬라이더
+                const mainWrapper = document.getElementById('main-slider-wrapper');
+                const mainPageInfo = document.getElementById('slider-page');
+                if (mainWrapper && data.mainBanners) {
+                    mainWrapper.innerHTML = data.mainBanners.map(b => `<div class="slide"><img src="${b.image}"></div>`).join('');
+                    let mIdx = 0;
+                    const updatePage = () => { if(mainPageInfo) mainPageInfo.innerText = `${mIdx + 1} / ${data.mainBanners.length}`; };
+                    updatePage();
+                    setInterval(() => {
+                        mIdx = (mIdx + 1) % data.mainBanners.length;
+                        mainWrapper.style.transform = `translateX(-${mIdx * 100}%)`;
+                        updatePage();
+                    }, 5000);
+                }
+
+                // 서브 슬라이더
+                const subC = document.getElementById('sub-slider-content');
+                if (subC && data.subBanners) {
+                    subC.innerHTML = `<div id="sub-wrapper" style="display:flex; transition:0.5s; width:100%; height:100%;">
+                        ${data.subBanners.map(s => `
+                            <div style="min-width:100%; padding:30px 20px; display:flex; flex-direction:column; align-items:center; text-align:center;">
+                                <div style="background:#f8f8f8; width:100%; height:180px; border-radius:15px; display:flex; justify-content:center; align-items:center; margin-bottom:15px; border: 1px solid #eee;">
+                                    <img src="${s.image}" style="width:110px; border-radius:4px; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+                                </div>
+                                <div style="color:#2d81ff; font-weight:bold; font-size:12px; margin-bottom:5px;">${s.label}</div>
+                                <div style="font-weight:bold; font-size:15px;">${s.title}</div>
+                            </div>
+                        `).join('')}</div>`;
+                    let sIdx = 0;
+                    setInterval(() => {
+                        const subW = document.getElementById('sub-wrapper');
+                        if(subW) {
+                            sIdx = (sIdx + 1) % data.subBanners.length;
+                            subW.style.transform = `translateX(-${sIdx * 100}%)`;
+                        }
+                    }, 3500);
+                }
+            } catch(e) { console.warn("배너 데이터를 찾을 수 없습니다."); }
+        }
+
+        // 3. 찜 목록 기능
+        function renderWishlist() {
+            const list = JSON.parse(localStorage.getItem('myWishlist') || '[]');
+            const wishC = document.getElementById('wishlist');
+            wishC.innerHTML = list.length ? list.map((b, i) => `
+                <div class="wish-item">
+                    <div class="remove-wish" onclick="removeWish(${i})">×</div>
+                    <img src="${b.img}">
+                    <p style="font-size:11px;">${b.title.substring(0,8)}..</p>
+                </div>`).join('') : '<p style="color:#ccc; padding:20px;">찜한 책이 없습니다.</p>';
+        }
+
+        function removeWish(i) {
+            let list = JSON.parse(localStorage.getItem('myWishlist') || '[]');
+            list.splice(i, 1);
+            localStorage.setItem('myWishlist', JSON.stringify(list));
+            renderWishlist();
+        }
+
+        window.onload = () => { 
+            fetchBooks(); 
+            initSliders(); 
+            renderWishlist(); 
+        };
+    </script>
+</body>
+</html>
